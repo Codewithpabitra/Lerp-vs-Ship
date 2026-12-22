@@ -1,0 +1,2 @@
+export const DRIFT = "font-extrabold leading-[0.9] tracking-tighter [text-shadow:var(--drift)_calc(var(--drift)*0.5)_0_#ff3d9acc,calc(var(--drift)*-1)_0_0_#1f3bff99] motion-reduce:[text-shadow:none]";
+export const BTN = "cursor-pointer border-[3px] border-[#14213d] px-5 py-3 font-extrabold shadow-[5px_5px_0_#ff3d9a] active:translate-x-[5px] active:translate-y-[5px] active:shadow-none disabled:opacity-40";
