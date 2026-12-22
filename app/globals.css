@@ -1,26 +1,189 @@
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&display=swap");
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --paper: #e9ece6;
+  --ink: #14213d;
+  --blue: #1f3bff;
+  --pink: #ff3d9a;
 }
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+body {
+  background: var(--paper) radial-gradient(#14213d22 1px, transparent 1.2px) 0
+    0/7px 7px;
+  color: var(--ink);
+  font-family: "Bricolage Grotesque", system-ui, sans-serif;
+  font-weight: 500;
+  min-height: 100dvh;
+}
+main {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 20px;
+  user-select: none;
+  -webkit-user-select: none;
+}
+/* two print plates slide apart the more you larp */
+h1,
+h2,
+.big {
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  text-shadow:
+    var(--drift) calc(var(--drift) * 0.5) 0 #ff3d9acc,
+    calc(var(--drift) * -1) 0 0 #1f3bff99;
+}
+.big {
+  font-size: clamp(5rem, 28vw, 11rem);
+  font-variant-numeric: tabular-nums;
+}
+.big.truth {
+  color: var(--blue);
+  animation: snap 0.5s cubic-bezier(0.2, 2.5, 0.4, 1);
+}
+@keyframes snap {
+  from {
+    transform: scale(1.35) rotate(-4deg);
   }
 }
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+h1 {
+  font-size: 3.5rem;
+}
+h2 {
+  font-size: 2.8rem;
+}
+.track {
+  height: 18px;
+  border: 3px solid var(--ink);
+  margin-top: 8px;
+}
+.track i {
+  display: block;
+  height: 100%;
+  background: var(--blue);
+}
+.stats,
+.row {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 14px;
+}
+.desk {
+  position: relative;
+  height: 390px;
+  margin-top: 12px;
+  touch-action: none;
+}
+.card {
+  position: absolute;
+  width: 65%;
+  height: 21%;
+  overflow: hidden;
+  border: 0;
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font: 800 1.1rem/1.1 inherit;
+  font-family: inherit;
+  color: #fff;
+  cursor: pointer;
+  text-align: left;
+  touch-action: none;
+  mix-blend-mode: multiply;
+}
+.ship {
+  background: var(--blue);
+  rotate: -1.5deg;
+}
+.larp {
+  background: var(--pink);
+  rotate: 2deg;
+  border-radius: 40px;
+}
+.card i {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: var(--ink);
+}
+.card span,
+.card small {
+  position: relative;
+}
+.sheet {
+  margin-top: 28px;
+  display: grid;
+  gap: 16px;
+  justify-items: start;
+  line-height: 1.5;
+}
+.blue {
+  color: var(--blue);
+}
+.pink {
+  color: #c4146b;
+}
+.go {
+  background: var(--ink);
+  color: #fff;
+  border: 3px solid var(--ink);
+  padding: 12px 20px;
+  font: 800 1rem inherit;
+  font-family: inherit;
+  cursor: pointer;
+  box-shadow: 5px 5px 0 var(--pink);
+}
+.go:active {
+  translate: 5px 5px;
+  box-shadow: none;
+}
+.go:disabled {
+  opacity: 0.45;
+}
+.alt {
+  background: transparent;
+  color: var(--ink);
+}
+input {
+  border: 3px solid var(--ink);
+  background: #fff;
+  padding: 10px;
+  font: inherit;
+  min-width: 0;
+}
+.row {
+  margin: 0;
+}
+button:focus-visible,
+input:focus-visible {
+  outline: 4px solid var(--ink);
+  outline-offset: 3px;
+}
+footer {
+  margin-top: 32px;
+  border-top: 3px solid var(--ink);
+  padding-top: 12px;
+}
+li {
+  display: flex;
+  justify-content: space-between;
+  padding: 4px 0;
+  list-style: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .big.truth {
+    animation: none;
+  }
+  h1,
+  h2,
+  .big {
+    text-shadow: none;
+  }
 }
