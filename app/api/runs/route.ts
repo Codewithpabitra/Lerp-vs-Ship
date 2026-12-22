@@ -25,15 +25,13 @@ export async function POST(req: Request) {
   const nickname = typeof b?.nickname === "string" ? b.nickname.trim() : "";
 
   if (!/^[\p{L}\p{N} _-]{2,16}$/u.test(nickname)) return fail("Use 2–16 letters, numbers, spaces, _ or -", 400);
-  if (typeof b.playerId !== "string" || !b.playerId || b.playerId.length > 40 ||
-    !isScore(b.shipped) || !isScore(b.flex) || !["shipped", "larped", "burnout"].includes(b.outcome))
+  if (!isScore(b.shipped) || !isScore(b.flex) || !["shipped", "larped", "burnout"].includes(b.outcome))
     return fail("Invalid score", 400);
 
-  const nicknameKey = nickname.toLowerCase();
   try {
     await (await runs()).insertOne({
       nickname,
-      nicknameKey,
+      nicknameKey: nickname.toLowerCase(),
       shipped: b.shipped,
       flex: b.flex,
       outcome: b.outcome,

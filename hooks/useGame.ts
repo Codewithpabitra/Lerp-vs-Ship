@@ -1,6 +1,6 @@
 "use client";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { act, fresh, tick, type Run } from "@/lib/game";
+import { act, cutScope, fresh, muteChat, tick, type Run , releaseCard} from "@/lib/game";
 import { beep } from "@/lib/sound";
 
 export function useGame() {
@@ -10,7 +10,7 @@ export function useGame() {
     const s = g.current;
     setRun({ ...s, cards: s.cards.map(c => ({ ...c })), log: [...s.log] });
   }, []);
-  const release = useCallback(() => { g.current.held = null; }, []);
+  const release = useCallback(() => { releaseCard(g.current); sync(); }, [sync]);
 
   useEffect(() => {
     let last = performance.now();
@@ -32,6 +32,8 @@ export function useGame() {
 
   const start = () => { beep(440); g.current = { ...fresh(), phase: "play" }; sync(); };
   const press = (id: number) => { act(g.current, id); sync(); };
+  const mute = () => { muteChat(g.current); sync(); };
+  const cut = () => { cutScope(g.current); sync(); };
 
-  return { run, start, press, release };
+  return { run, start, press, release, mute, cut };
 }
